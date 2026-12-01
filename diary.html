@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diary | Shivang Trivedi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="wordmark"><a href="index.html">Shivang Trivedi</a></p>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="work.html">Portfolio</a>
+      <a href="diary.html" aria-current="page">Diary</a>
+      <a href="about.html">About</a>
+      <a href="books.html">Books</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Personal diary</h1>
+    <p>Public notes on what I’m reading, learning, and building.</p>
+    <section id="entries" aria-label="Diary entries" aria-live="polite"><p id="message">Loading entries…</p></section>
+    <noscript><p><a href="diary-entries.txt">Read entries as plain text</a>.</p></noscript>
+    <script>
+      const list = document.querySelector('#entries');
+      const message = document.querySelector('#message');
+      const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long', timeZone: 'UTC' });
+
+      async function loadDiary() {
+        const response = await fetch('diary-entries.txt');
+        if (!response.ok) throw new Error('Entries unavailable');
+        const source = (await response.text()).replace(/\r\n?/g, '\n');
+        const entries = source.split(/^## /m).slice(1).flatMap((block) => {
+          const [heading, ...lines] = block.trim().split('\n');
+          const match = /^(\d{4}-\d{2}-\d{2}) \| (.+)$/.exec(heading);
+          if (!match || Number.isNaN(Date.parse(match[1]))) return [];
+          return [{ date: match[1], title: match[2], body: lines.join('\n').trim() }];
+        }).sort((a, b) => b.date.localeCompare(a.date));
+
+        if (!entries.length) {
+          message.textContent = 'No entries yet.';
+          return;
+        }
+        message.remove();
+        for (const entry of entries) {
+          const article = document.createElement('article');
+          const title = document.createElement('h2');
+          const date = document.createElement('time');
+          title.textContent = entry.title;
+          date.dateTime = entry.date;
+          date.textContent = dateFormat.format(new Date(entry.date));
+          article.append(title, date);
+          for (const paragraph of entry.body.split(/\n\s*\n/).filter(Boolean)) {
+            const text = document.createElement('p');
+            text.textContent = paragraph;
+            article.append(text);
+          }
+          list.append(article);
+        }
+      }
+      loadDiary().catch(() => { message.textContent = 'Diary entries are temporarily unavailable.'; });
+    </script>
+  </main>
+</body>
+</html>
