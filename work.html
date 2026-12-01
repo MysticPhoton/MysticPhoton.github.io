@@ -3,35 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work | Shivang Trivedi</title>
+  <title>Portfolio | Shivang Trivedi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1><a href="index.html">Shivang Trivedi</a></h1>
+    <p class="wordmark"><a href="index.html">Shivang Trivedi</a></p>
     <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
+      <a href="work.html" aria-current="page">Portfolio</a>
+      <a href="diary.html">Diary</a>
       <a href="about.html">About</a>
-      <a href="work.html" aria-current="page">Work</a>
       <a href="books.html">Books</a>
       <a href="resources.html">Resources</a>
     </nav>
   </header>
   <main>
-    <h2>Work</h2>
-
-    <h3>IIT Kharagpur · Research internship, June–July 2026</h3>
-    <p>I built a LabVIEW controller for a Voith–Schneider propeller. It takes eccentricity and RPM, calculates how the blades should move, and generates synchronized STEP/DIR signals for the motors. I tested Ethernet and Wi-Fi control and moved the embedded prototype from an ESP32 to an STM32H753ZI Nucleo.</p>
-
-    <h3>Club YAN · Avionics, November 2025–September 2026</h3>
-    <p>I helped build fixed-wing aircraft and worked on avionics and propulsion. We reached the finals at IIT Bombay’s National Aeromodelling Competition and placed fourth at IIT Indore’s Aero Artistry. For SAE Aerothon 2026, I worked on propulsion sizing, a battery pack, and the hardware for autonomous flight. I also built and tested a LoRa link for telemetry and control and worked on the electronics for a CNC hot-wire cutter.</p>
-
-    <h3>GS Motorsports · Low-voltage systems, February–December 2025</h3>
-    <p>I worked on the low-voltage system and BSPS for our Formula SAE car. I spent about a month pulling all-nighters during manufacturing.</p>
-
-    <h3 id="solar-rocket-launcher">Solar rocket launcher model · Geeta Public School, 2019</h3>
-    <p>Our team of 12 reused a small solar-powered vehicle from the previous year and finished the model in a week with guidance from Arun Rajore sir. We used a Diwali toy gun for the launcher and made a remote that could move the vehicle forward and back and operate the launcher.</p>
-    <p><cite>The Times of India</cite> named me as a team member and quoted me explaining the remote. <a href="solar-rocket-launcher-toi.jpg">Read the clipping</a> (Madhya Pradesh edition, 1 March 2019, p. 3).</p>
+    <h1>Engineering portfolio</h1>
+    <p>Embedded hardware, instrumentation, and avionics. B.Tech. in Electronics and Instrumentation Engineering at SGSITS, Indore · Expected 2028.</p>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <article id="cycloidal-propeller">
+        <h3>Cycloidal propeller control</h3>
+        <p class="context">IIT Kharagpur · Research intern · June–July 2026</p>
+        <p>Under Prof. Vishwanath Nagarajan, I implemented cycloidal propeller kinematics in LabVIEW and used NI counter cards and encoder feedback to demonstrate closed-loop synchronization of the rotating disc and six blade motors.</p>
+        <p>I prototyped an ESP32 Wi-Fi link, migrated it to an STM32H753ZI, generated motor pulses locally from LabVIEW setpoints sent over TCP, and designed a motor-interface PCB with a fallback for link loss. The prototype explored a design with only power passing through the slip ring.</p>
+      </article>
+      <article id="aerothon">
+        <h3>AeroTHON avionics and propulsion</h3>
+        <p class="context">Club YAN, SGSITS · Avionics System Engineer · November 2025–Present</p>
+        <p>I led propulsion sizing and selected the AeroTHON 2026 avionics suite, including Pixhawk 6C, Raspberry Pi 4, cameras, optical flow, and 2D LiDAR. I co-built a custom 4S2P Molicel P30B pack for our 1.95 kg quadrotor, which achieved 12–13 minutes of manual flight.</p>
+        <p>I used Gazebo to simulate QR-code and green-banner detection for the autonomous mission. I contributed to the submission that secured Phase 2 qualification, managed the finals team, and secured ₹2.5 lakh in sponsorship.</p>
+      </article>
+      <article id="bspd">
+        <h3>Brake system safety electronics</h3>
+        <p class="context">GS Motorsports · Low Voltage Systems · February–December 2025</p>
+        <p>I designed and fabricated a Brake System Plausibility Device (BSPD) PCB, calibrated its pressure sensor, and tested its shutdown response under simulated faults. For Formula Bharat 2026, I integrated the BSPD, emergency shutdown switches, and brake-light circuitry. I also worked on wiring harnesses and sensor integration and helped fabricate the SUPRA SAEINDIA rolling chassis.</p>
+      </article>
+    </section>
+    <section aria-labelledby="projects">
+      <h2 id="projects">Selected projects</h2>
+      <article><h3>YAN LINK · STM32 and LoRa radio control</h3><p>I designed the transmitter PCB for a six-channel, 433 MHz link using STM32F103 and SX1278. I co-developed and field-tested it with Harsh Pandey, who designed the receiver PCB.</p></article>
+      <article><h3>Four-axis CNC hot-wire foam cutter</h3><p>I led electronics and motion-control integration using Arduino Mega, DRV8825 stepper drivers, and GRBL to cut aircraft wing profiles.</p></article>
+      <article><h3>ESP32-C3 irrigation controller</h3><p>I selected components and designed a PCB with an H-bridge for a latching irrigation valve. The project is at the PCB design stage.</p></article>
+    </section>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical skills</h2>
+      <p><strong>Embedded and tooling</strong> · STM32, ESP32, SPI, UART, I²C, ADC, PWM, LoRa, TCP/IP, Linux</p>
+      <p><strong>Hardware, control, and simulation</strong> · KiCad, EasyEDA, schematic and PCB design, sensor calibration, LabVIEW, NI DAQ, PID control, Gazebo</p>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">Competition results</h2>
+      <ul>
+        <li><strong>AIR 2 · Formula Bharat 2026 Business Plan Presentation.</strong> I presented as CTO for GS Motorsports.</li>
+        <li><strong>Top 20 of 396 teams · IIT Bombay National Aeromodelling Competition.</strong> I worked on avionics and propulsion for a 1.2 m fixed-wing payload aircraft.</li>
+        <li><strong>AIR 4 of 50 teams · IIT Indore Aero Artistry.</strong> I helped build a glider that flew unpowered for 28 seconds.</li>
+      </ul>
+    </section>
+    <section id="solar-rocket-launcher">
+      <h2>School project</h2>
+      <h3>Solar vehicle model · Geeta Public School, 2019</h3>
+      <p>Our team adapted a small solar-powered vehicle into a remotely operated school model with guidance from Arun Rajore. <cite>The Times of India</cite> quoted me explaining the remote. <a href="solar-rocket-launcher-toi.jpg">Read the clipping</a> (Madhya Pradesh edition, 1 March 2019, p. 3).</p>
+    </section>
   </main>
 </body>
 </html>
