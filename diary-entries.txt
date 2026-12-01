@@ -1,1 +1,4 @@
 Public diary entries go below. Use the format in README.md.
+## 2006-02-26 | Check check
+
+check check
